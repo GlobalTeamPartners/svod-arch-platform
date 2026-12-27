@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root {
+  --surface-paper: #F4F6F8;
+  --surface-sheet: #FFFFFF;
+  --surface-stone: #E9EDF2;
+  --surface-ink: #161A21;
+  --ink-primary: #181C22;
+  --ink-secondary: #48515E;
+  --ink-muted: #667080;
+  --accent-blueprint: #1B4D7A;
+  --accent-blueprint-hover: #143B5E;
+  --accent-blueprint-soft: #EBF2F7;
+  --accent-norm: #1B6B53;
+  --accent-norm-soft: #E7F3EF;
+  --accent-flag: #A83A28;
+  --accent-flag-soft: #F9ECEA;
+  --accent-amber: #8E5B12;
+  --accent-amber-soft: #FBF3E4;
+  --rule-hair: #D6DCE4;
+  --rule-strong: #B8C2CE;
+  --font-display: 'Geologica', 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--surface-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--surface-paper);
+  color: var(--ink-primary);
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+p, li, figcaption {
+  text-wrap: pretty;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-draft {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Drafting grid background strictly for the architectural CAD canvas */
+.drafting-canvas-grid {
+  background-color: #FAFBFD;
+  background-image:
+    linear-gradient(to right, rgba(27, 77, 122, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 77, 122, 0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgba(27, 77, 122, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 77, 122, 0.11) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+}
+
+/* Subtle neutral image edge outline per optical craft guidance */
+.arch-photo {
+  outline: 1px solid rgba(24, 28, 34, 0.09);
+  outline-offset: -1px;
+}
+
+/* Tactile focus visibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-blueprint);
+  outline-offset: 2px;
+}
+
+/* Smooth deliberate state transitions (never transition: all) */
+.ui-interactive {
+  transition-property: transform, background-color, border-color, color, box-shadow, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ui-interactive:active {
+  transform: scale(0.985);
+}
+
+/* Single orchestrated hero entrance */
+@keyframes sheetReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-reveal {
+  animation: sheetReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-reveal {
+    animation: none;
+  }
+  .ui-interactive {
+    transition-duration: 1ms;
+  }
+}
+
+/* Custom sleek range input for area/budget configurator */
+input[type="range"].draft-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--rule-hair);
+  outline: none;
+}
+
+input[type="range"].draft-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-blueprint);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 0 0 1px var(--accent-blueprint), 0 2px 6px rgba(24, 28, 34, 0.16);
+  cursor: pointer;
+  transition-property: transform, background-color;
+  transition-duration: 140ms;
+}
+
+input[type="range"].draft-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  background: var(--accent-blueprint-hover);
+}
+
+input[type="range"].draft-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-blueprint);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 0 0 1px var(--accent-blueprint), 0 2px 6px rgba(24, 28, 34, 0.16);
+  cursor: pointer;
+}
+
+/* Print layout for specification & plan explication export */
+@media print {
+  header, nav, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+}
